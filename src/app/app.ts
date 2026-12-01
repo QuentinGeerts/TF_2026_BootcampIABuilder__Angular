@@ -1,8 +1,8 @@
 import { Component, signal } from '@angular/core';
-import { Demo01 } from './features/demonstrations/demo01/demo01';
+import { RouterOutlet } from '@angular/router';
 
 @Component({
-  imports: [Demo01],
+  imports: [RouterOutlet],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
