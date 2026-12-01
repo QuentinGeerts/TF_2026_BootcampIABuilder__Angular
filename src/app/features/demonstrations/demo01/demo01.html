@@ -1,0 +1,37 @@
+<h2>Démonstration - Bindings</h2>
+
+<!-- 
+    ONE-WAY BINDING
+-->
+
+<!-- Interpolation de chaînes de caractères -->
+<p>Nom: {{ lastname }}</p>
+
+<!-- Attribute binding -->
+<!-- <input type="text" id="" value="{{ firstname }}"> -->
+<p>Prénom: {{ firstname }}</p>
+<input type="text" [value]="firstname" />
+
+<!-- Event binding -->
+<p>Âge: {{ age }}</p>
+<input type="number" [value]="age" (input)="handleInput($event)" />
+
+<!-- 
+    TWO-WAY BINDING
+-->
+
+<p>Email: {{ email }}</p>
+<input type="email" [(ngModel)]="email" />
+
+<!-- 
+    SIGNAUX
+-->
+
+<p>Count: {{ count() }}</p>
+<button
+  (click)="count.update((value) => value + 1)"
+  (contextmenu)="$event.preventDefault(); count.update((value) => value - 1)"
+>
+  Incrémenter
+</button>
+<button (click)="reset()">Reset</button>
